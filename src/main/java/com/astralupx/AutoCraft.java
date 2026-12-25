@@ -33,20 +33,27 @@ public final class AutoCraft {
 	private AutoCraft() {
 	}
 
-	public static void toggle(Minecraft mc) {
+	public static boolean isRunning() {
+		return phase != Phase.IDLE;
+	}
+
+	public static String toggle(Minecraft mc) {
 		if (phase != Phase.IDLE) {
-			stop(mc, "Auto craft stopped (" + crafted + " crafted)");
-			return;
+			String msg = "Auto craft stopped (" + crafted + " crafted)";
+			stop(mc, msg);
+			return msg;
 		}
 		if (mc.player == null || mc.getConnection() == null) {
-			return;
+			return "";
 		}
 		phase = Phase.OPENING;
 		timer = 60;
 		idx = 0;
 		crafted = 0;
-		status(mc, "Auto craft: opening /ability craft ...", ChatFormatting.AQUA);
+		String msg = "Auto craft: opening /ability craft ...";
+		status(mc, msg, ChatFormatting.AQUA);
 		mc.getConnection().sendCommand("ability craft");
+		return msg;
 	}
 
 	public static void tick(Minecraft mc) {

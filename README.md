@@ -1,32 +1,43 @@
 # AstralUpX (Minecraft 1.21.11 / Fabric client mod)
 
-ตัวช่วยฝั่ง client สำหรับใช้ช่องโหว่ของปลั๊กอิน **AstralUp** (`astralup.jar`)
+ตัวช่วยฝั่ง client สำหรับใช้ช่องโหว่ของปลั๊กอิน **AstralUp** (`astralup.jar`) — รวมทุกบัคที่ผู้เล่นธรรมดา (ไม่ต้อง op) ใช้ได้ไว้ในเมนูเดียว
 
 ## ต้องมีอะไรบ้าง
 - Minecraft **1.21.11**
 - Fabric Loader **0.20.1** ขึ้นไป
 - Fabric API **0.141.6+1.21.11**
-- วาง `astralupx-1.0.0.jar` ไว้ในโฟลเดอร์ `mods/`
+- วาง `astralupx-1.1.0.jar` ไว้ในโฟลเดอร์ `mods/`
 
 ## ปุ่มลัด
 | ปุ่ม | ฟังก์ชัน |
 |---|---|
-| `K` | เปิด/หยุด Auto Craft (ใช้บัค #1 - craft ฟรีจากวัตถุดิบที่เปลี่ยนชื่อ) |
-| `J` | เปิดเมนู Forge Power Star (ใช้บัค #2 - สร้าง Power Star ปลอม ต้องอยู่โหมด Creative) |
+| `J` | เปิดเมนู **AstralUpX Exploit Menu** |
+| `K` | เปิด/หยุด Auto Craft |
 
-## วิธีใช้ Auto Craft (บัค craft ฟรี)
-1. เก็บ Nether Star ของจริงไว้ในกระเป๋า (ทุกสูตรต้องใช้ 1-2 ดวง และดวงจริงจะถูกใช้ไป)
-2. เอาวัตถุดิบอื่น ๆ (เช่น Blaze Rod, Magma Block, Dragon Head ฯลฯ) ไป **เปลี่ยนชื่อที่ Anvil อย่างละครั้ง** ชื่ออะไรก็ได้
-   - เพราะปลั๊กอินเช็ควัตถุดิบด้วย `getType()` แต่ตอนลบของใช้ `removeItem(new ItemStack(material, n))` ซึ่งเทียบ metadata ด้วย ของที่ถูกตั้งชื่อจะถูกนับว่ามี แต่ไม่ถูกหักออก
-3. กด `K` แล้วมอดจะส่ง `/ability craft` ให้เอง จากนั้นไล่เปิดสูตร Power Star ทุกอันในหน้ารายการ, กด craft ที่ช่อง 24 ซ้ำจนกว่าจะถึง limit ของเซิร์ฟเวอร์หรือวัตถุดิบไม่พอ แล้วไปสูตรถัดไปให้อัตโนมัติ
-4. ระหว่างทำงานอย่าเพิ่งกด Esc (ปิดเมนูแล้วมอดจะหยุด) ถ้าจะหยุดเองให้กด `K` ซ้ำ
+## เมนู (ปุ่ม J)
+| ปุ่ม | บัคที่ใช้ | ต้องมีอะไร |
+|---|---|---|
+| **Auto Craft: ON/OFF** | คราฟต์ฟรีด้วยของเปลี่ยนชื่อที่ Anvil | วัตถุดิบเปลี่ยนชื่อ + Nether Star จริง |
+| **Forge Power Star (Creative)** | ปลอม Power Star ด้วย PDC (creative only) | อยู่โหมด Creative |
+| **Crash 2x2 Craft Grid** | วาง Apple×3 + Gold Ingot ในตาราง 2×2 → เซิร์ฟเด้ง `ArrayIndexOutOfBoundsException` | APPLE×3, GOLD_INGOT×1, กระเป๋าว่าง |
+| **Clear 2x2 Grid** | ดึงของออกจากตารางคราฟต์ 2×2 | — |
+| **Hopper Steal: Nearest Power Star** | วาง Hopper ที่ดาวที่เพิ่งดร็อป → ข้าม pickup protection 30 วิ | Hopper ใน hotbar, ดาวอยู่ในระยะ 4.5 บล็อก |
+| **Auto Attack: ON/OFF** | ตีเป้าใกล้สุดทุก 14 tick เพื่อฟาร์ม Black Flash charge | มี BLACKFLASH, เป้าอยู่ในระยะ 3 บล็อก |
+| **Break Weakest Tool** | สลับไปอุปกรณ์耐久น้อยสุดใน hotbar แล้วตีหนึ่งครั้ง → ทุบแตก = ดาเมจ charge×2 | BLACKFLASH + อุปกรณ์耐久ใกล้แตก |
+| **Open /ability Menu** | เปิดเมนู /ability (ไม่เช็ค permission `astralup.use`) | — |
+| **Skill 1-5** | ยิง `/ability use N` (ดาเมจข้าม PvP-off / สกิลทำลายบล็อกใน claim) | มี Power Star ติดตั้ง |
 
-## วิธีใช้ Forge Power Star (บัค PDC)
-1. ต้องอยู่ใน **Creative mode** (client ปลอม item ใน Survival ไม่ได้ เซิร์ฟเวอร์ไม่รับ)
-2. ต้องมีช่อง hotbar ว่างอย่างน้อย 1 ช่อง
-3. กด `J` แล้วเลือกธาตุที่ต้องการ (Fire, Ice, Healer, Feather, One For All, Copy, Thunder, Sonic, Black Flash, Heal, Luck, Aquaman)
-4. มอดจะส่ง `ServerboundSetCreativeModeSlotPacket` ใส่ Nether Star ที่มี PDC `astralup:type` / `astralup:owner` / `astralup:created` ลงช่อง hotbar ว่าง แล้วส่ง `/ability equip` ให้เอง
-   - เพราะปลั๊กอินอ่าน `PowerStar.fromItemStack()` แค่ตรวจชนิดไอเทม + PDC `astralup:type` ไม่ได้เช็ค owner หรือ limit ใด ๆ จึง equip ได้แม้เกิน craft limit
+## รายละเอียดบัคในเมนู
+1. **Auto Craft (คราฟฟรี)** — ปลั๊กอินนับวัตถุดิบด้วย `getType()` แต่ลบด้วย `removeItem(new ItemStack(material, n))` ซึ่งเทียบ metadata → ของที่เปลี่ยนชื่อไม่ถูกหัก
+   - วิธีใช้: เปลี่ยนชื่อวัตถุดิบที่ Anvil (ทั้ง stack ทีเดียว) → กด Auto Craft → มอดส่ง `/ability craft` แล้วไล่กดสูตรทุกอันจนถึง server limit
+   - **astral_apple** (APPLE×6, GOLD_INGOT×2, GHAST_TEAR×1) ไม่มี Nether Star และไม่ limit → Golden Apple ฟรีไม่จำกัด
+   - อย่าเปลี่ยนชื่อ Nether Star (ดวงจริงถูกหักตามปกติ)
+2. **Crash 2x2** — `ItemRecipe.matchesAt` ใช้ index 3×3 กับ array ยาว 4 ของตารางคราฟต์ 2×2 → exception ทุกครั้งที่ event ทำงาน (console spam/หน่วงเซิร์ฟ ได้ของเปล่า)
+3. **Hopper Steal** — `PlayerPickupItemListener` ดักแค่ `PlayerPickupItemEvent`; Hopper เก็บผ่าน `InventoryPickupItemEvent` → วาง Hopper ใต้ดาวที่ดร็อปจากผู้เล่นตายแล้วเปิด chest เอาได้ทันที
+4. **Permission bypass** — `/ability` ไม่เช็ค `astralup.use`/`astralup.reroll` (มีแค่ subcommand admin ที่เช็ค `astralup.admin`)
+5. **Black Flash** — ตีสะสม charge ไม่มี cap; `PlayerItemBreakEvent` (อาวุธแตก) ยิง `damage(charge×2)` ใส่เป้าแรกในระยะ 4×2×4 โดยไม่ต้องสุ่ม 10%
+6. **Claim/PvP bypass** — `DamageSystem.deal` และ `AuraField` ไม่เช็ค PvP/region; OFA สกิล 1 ทุบ 3×3 บล็อก (รวม obsidian); FIRE fireball `TerrainBlast.breakSphere`; HEALER สกิล 4 วางกระจก 5×3 — ใช้ `block.setType` ไม่ยิง event จึงข้าม claim/WorldGuard
+7. **test-harness** — ถ้า `debug.test-harness: true` ผู้เล่นชื่อ `tester1`/`tester2` ได้ FEATHER, `tester3`/`ZenLunar` ได้ FIRE ทุกครั้งที่ join
 
 ## บิลด์เอง
 GitHub Actions จะ build jar ให้อัตโนมัติทุก push เข้า `main` และแนบไฟล์ไว้ที่ Actions artifact / Releases

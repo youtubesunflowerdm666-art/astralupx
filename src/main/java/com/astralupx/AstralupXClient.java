@@ -8,7 +8,7 @@ import net.minecraft.client.KeyMapping;
 
 public final class AstralupXClient implements ClientModInitializer {
 	private static KeyMapping keyAutoCraft;
-	private static KeyMapping keyForge;
+	private static KeyMapping keyMenu;
 	private static int pendingEquip;
 
 	@Override
@@ -16,7 +16,7 @@ public final class AstralupXClient implements ClientModInitializer {
 		keyAutoCraft = KeyBindingHelper.registerKeyBinding(
 			new KeyMapping("key.astralupx.autocraft", InputConstants.KEY_K, KeyMapping.Category.MISC)
 		);
-		keyForge = KeyBindingHelper.registerKeyBinding(
+		keyMenu = KeyBindingHelper.registerKeyBinding(
 			new KeyMapping("key.astralupx.forge", InputConstants.KEY_J, KeyMapping.Category.MISC)
 		);
 
@@ -24,12 +24,13 @@ public final class AstralupXClient implements ClientModInitializer {
 			while (keyAutoCraft.consumeClick()) {
 				AutoCraft.toggle(client);
 			}
-			while (keyForge.consumeClick()) {
+			while (keyMenu.consumeClick()) {
 				if (client.player != null) {
-					client.setScreen(new ForgeScreen());
+					client.setScreen(new MenuScreen());
 				}
 			}
 			AutoCraft.tick(client);
+			AutoFight.tick(client);
 			if (pendingEquip > 0 && --pendingEquip == 0) {
 				if (client.player != null && client.getConnection() != null) {
 					client.getConnection().sendCommand("ability equip");
