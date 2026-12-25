@@ -1,0 +1,20 @@
+{
+	"schemaVersion": 1,
+	"id": "astralupx",
+	"version": "${version}",
+	"name": "AstralUp X",
+	"description": "Client helper for AstralUp plugin craft menu and Power Star items",
+	"authors": ["astralupx"],
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"com.astralupx.AstralupXClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
