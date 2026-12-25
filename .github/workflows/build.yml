@@ -40,5 +40,5 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="v1.1.0-build${{ github.run_number }}"
-          gh release create "$TAG" build/libs/astralupx-1.1.0.jar --title "AstralUpX 1.1.0 (build ${{ github.run_number }})" --notes "Fabric client mod for Minecraft 1.21.11. Drop in mods/ with Fabric API 0.141.6+1.21.11." --target "${{ github.sha }}"
+          TAG="v1.2.0-build${{ github.run_number }}"
+          gh release create "$TAG" build/libs/astralupx-1.2.0.jar --title "AstralUpX 1.2.0 (build ${{ github.run_number }})" --notes "Fabric client mod for Minecraft 1.21.11. Drop in mods/ with Fabric API 0.141.6+1.21.11." --target "${{ github.sha }}"

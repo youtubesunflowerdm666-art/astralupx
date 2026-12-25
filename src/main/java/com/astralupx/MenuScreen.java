@@ -8,11 +8,15 @@ import net.minecraft.network.chat.Component;
 
 public final class MenuScreen extends Screen {
 	private static final String[] INFO = {
-		"Free craft: rename materials at anvil -> Auto Craft (K)",
-		"Hopper bypasses 30s star-drop pickup protection",
-		"Skills ignore PvP-off and break/place blocks in claims",
-		"/ability ignores astralup.use and astralup.reroll permissions",
-		"test-harness (if on): tester1/tester2/tester3/ZenLunar get free stars"
+		"Free craft: rename materials at anvil -> Auto Craft (K); astral_apple = infinite golden apples",
+		"Crash: 2x2 grid APPLE x3 + GOLD_INGOT -> server ArrayIndexOutOfBoundsException",
+		"Hopper bypasses 30s star pickup protection (InventoryPickupItemEvent never hooked)",
+		"Skills ignore PvP-off/claims and break blocks (OFA 1, FIRE blast, HEALER wall)",
+		"Power Star owner never validated; PDC-forged stars (creative) work for anyone",
+		"Reroll wipes slots 1-3 (passive + 2nd star lost); astralup.reroll permission never checked",
+		"Black Flash charge: no cap, persists across relog; weapon break = charge x2 burst",
+		"ICE 4 freezes + teleports target back 5s; OFA 3 poison ignores PvP-off; OFA 2 pulls through walls",
+		"test-harness (if debug on): tester1/tester2/tester3/ZenLunar get free stars on join"
 	};
 	private static final int BTN_H = 20;
 	private static final int COL_W = 196;
@@ -34,7 +38,8 @@ public final class MenuScreen extends Screen {
 		int totalW = COL_W * 2 + GAP;
 		int left = (this.width - totalW) / 2;
 		int right = left + COL_W + GAP;
-		int startY = Math.max(12, (this.height - 196) / 2);
+		int totalH = 6 * (BTN_H + 4) + BTN_H + 6 + INFO.length * 10 + 30;
+		int startY = Math.max(12, (this.height - totalH) / 2);
 		int y = startY;
 		this.titleY = startY - 16;
 
@@ -74,7 +79,37 @@ public final class MenuScreen extends Screen {
 		this.addRenderableWidget(Button.builder(Component.literal("Open /ability Menu").withStyle(ChatFormatting.LIGHT_PURPLE), b -> {
 			if (this.minecraft.getConnection() != null) {
 				this.minecraft.getConnection().sendCommand("ability menu");
-				this.status = "/ability menu sent (works without permission node)";
+				this.status = "/ability menu sent";
+			}
+		}).bounds(right, y, COL_W, BTN_H).build());
+		y += BTN_H + 4;
+
+		this.addRenderableWidget(Button.builder(Component.literal("Open /ability Craft").withStyle(ChatFormatting.GREEN), b -> {
+			if (this.minecraft.getConnection() != null) {
+				this.minecraft.getConnection().sendCommand("ability craft");
+				this.status = "/ability craft sent (use beside renamed materials)";
+			}
+		}).bounds(left, y, COL_W, BTN_H).build());
+
+		this.addRenderableWidget(Button.builder(Component.literal("Reroll Ability (wipes slots 1-3!)").withStyle(ChatFormatting.DARK_PURPLE), b -> {
+			if (this.minecraft.getConnection() != null) {
+				this.minecraft.getConnection().sendCommand("ability reroll");
+				this.status = "/ability reroll sent - slots 1-3 cleared, new star rolled";
+			}
+		}).bounds(right, y, COL_W, BTN_H).build());
+		y += BTN_H + 4;
+
+		this.addRenderableWidget(Button.builder(Component.literal("Swap Equipped Slots 1 <-> 2").withStyle(ChatFormatting.YELLOW), b -> {
+			if (this.minecraft.getConnection() != null) {
+				this.minecraft.getConnection().sendCommand("ability swap");
+				this.status = "/ability swap sent";
+			}
+		}).bounds(left, y, COL_W, BTN_H).build());
+
+		this.addRenderableWidget(Button.builder(Component.literal("Unequip Slot 3 (passive)").withStyle(ChatFormatting.GRAY), b -> {
+			if (this.minecraft.getConnection() != null) {
+				this.minecraft.getConnection().sendCommand("ability unequip 3");
+				this.status = "/ability unequip 3 sent";
 			}
 		}).bounds(right, y, COL_W, BTN_H).build());
 		y += BTN_H + 8;
